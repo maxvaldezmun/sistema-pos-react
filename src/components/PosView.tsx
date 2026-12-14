@@ -7,6 +7,7 @@ import {
   CreditCard,
   Layers,
   Loader2,
+  Lock,
   Minus,
   Package,
   Plus,
@@ -17,6 +18,7 @@ import {
   User,
 } from 'lucide-react';
 import {
+  getActiveCorteLocal,
   getProductsWithStock,
   registrarVentaLocal,
   subscribePosChanges,
@@ -35,6 +37,7 @@ interface PosViewProps {
   warehouse: Warehouse;
   profile: Profile;
   onSaleComplete: (ticket: TicketData) => void;
+  onGoToCut: () => void;
 }
 
 interface PosDraft {
@@ -49,7 +52,7 @@ interface PosDraft {
   mixTarjeta: string;
 }
 
-const DRAFT_PREFIX = 'pos-ventas-draft-';
+const DRAFT_PREFIX = 'pos-ventas-draft-v3-';
 
 function loadPosDraft(warehouseId: string): PosDraft | null {
   try {
@@ -109,11 +112,14 @@ function clearPosDraft(warehouseId: string) {
   }
 }
 
-export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
+export function PosView({ warehouse, profile, onSaleComplete, onGoToCut }: PosViewProps) {
   const initialDraft = useMemo(() => loadPosDraft(warehouse.id), [warehouse.id]);
   const hydratedWarehouseRef = useRef<string>(warehouse.id);
 
   const [products, setProducts] = useState<ProductWithStock[]>([]);
+  const [hasOpenCorte, setHasOpenCorte] = useState<boolean>(() =>
+    Boolean(getActiveCorteLocal(warehouse.id))
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -145,6 +151,7 @@ export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
     if (!silent) setLoading(true);
     setError(null);
     try {
+      setHasOpenCorte(Boolean(getActiveCorteLocal(warehouse.id)));
       const merged = getProductsWithStock(warehouse.id);
       setProducts(merged);
       setCart((prev) =>
@@ -245,6 +252,12 @@ export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
 
   const addToCart = (product: ProductWithStock) => {
     setSubmitError(null);
+    if (!hasOpenCorte) {
+      setSubmitError(
+        `Debes abrir un turno en "Historial y Corte" para ${warehouse.name} antes de agregar productos.`
+      );
+      return;
+    }
     if (product.stock <= 0) return;
 
     const existing = cart.find((i) => i.product.id === product.id);
@@ -473,6 +486,29 @@ export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
     <div className="max-w-[1600px] mx-auto px-4 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       {/* COLUMNA IZQUIERDA: Catálogo y buscador */}
       <section className="lg:col-span-7 xl:col-span-8 space-y-3">
+        {!hasOpenCorte && (
+          <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-amber-800 dark:text-amber-200">
+              <Lock className="w-5 h-5 mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
+              <div>
+                <div className="text-sm font-bold">
+                  Caja cerrada en {warehouse.name}
+                </div>
+                <p className="text-xs text-amber-700 dark:text-amber-300/90 mt-0.5">
+                  No se pueden registrar ventas hasta que abras un turno para el corte de caja.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onGoToCut}
+              className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold shrink-0 cursor-pointer transition-colors shadow-xs"
+            >
+              Ir a Abrir Turno
+            </button>
+          </div>
+        )}
+
         <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-3">
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1">
@@ -553,10 +589,10 @@ export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
                 <button
                   key={product.id}
                   type="button"
-                  disabled={isOut}
+                  disabled={isOut || !hasOpenCorte}
                   onClick={() => addToCart(product)}
                   className={`text-left p-3.5 rounded-2xl border transition-all flex flex-col justify-between gap-2.5 ${
-                    isOut
+                    isOut || !hasOpenCorte
                       ? 'bg-zinc-50 dark:bg-zinc-900/40 border-zinc-200 dark:border-zinc-800/70 opacity-55 cursor-not-allowed'
                       : inCart > 0
                         ? 'bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-500 ring-1 ring-emerald-500/30 cursor-pointer'
@@ -993,11 +1029,16 @@ export function PosView({ warehouse, profile, onSaleComplete }: PosViewProps) {
 
           <button
             type="button"
-            disabled={cart.length === 0 || submitting}
+            disabled={cart.length === 0 || submitting || !hasOpenCorte}
             onClick={handleCheckout}
             className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-emerald-600/20 transition-colors cursor-pointer"
           >
-            {submitting ? (
+            {!hasOpenCorte ? (
+              <>
+                <Lock className="w-4 h-4" />
+                Abre un turno para cobrar
+              </>
+            ) : submitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
                 Procesando cobro...

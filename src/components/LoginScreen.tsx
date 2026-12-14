@@ -9,7 +9,6 @@ import {
   Eye,
   EyeOff,
   Sparkles,
-  Store,
 } from 'lucide-react';
 import { DEMO_ACCOUNTS } from '../data/mockProducts';
 
@@ -59,13 +58,14 @@ export function LoginScreen({
 
       <div className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xl p-8">
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/25 mb-3">
-            <Store className="w-7 h-7" />
+          <div className="h-14 rounded-xl overflow-hidden bg-white ring-1 ring-zinc-300/80 dark:ring-zinc-700/80 shadow-sm mb-3">
+            <img
+              src="/LOGOO-TRIPLAY.jpg"
+              alt="Triplay de León"
+              className="h-full w-auto object-contain block"
+            />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
-            VENTAS
-          </h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+          <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400">
             Punto de Venta · Modo Demo Local
           </p>
         </div>

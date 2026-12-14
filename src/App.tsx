@@ -109,6 +109,7 @@ export default function App() {
             warehouse={activeWarehouse}
             profile={profile}
             onSaleComplete={(t) => setTicket(t)}
+            onGoToCut={() => setActiveTab('history')}
           />
         )}
 

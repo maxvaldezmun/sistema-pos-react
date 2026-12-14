@@ -8,7 +8,7 @@ import {
   signOutLocal,
 } from '../services/localPosService';
 
-const ACTIVE_WAREHOUSE_KEY = 'pos-ventas-active-warehouse-v2';
+const ACTIVE_WAREHOUSE_KEY = 'pos-ventas-active-warehouse-v3';
 
 function resolveInitialWarehouseId(profile: Profile | null, warehouses: Warehouse[]): string | null {
   if (!profile) return null;

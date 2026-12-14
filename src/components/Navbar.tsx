@@ -5,7 +5,6 @@ import {
   Moon,
   RotateCcw,
   ShoppingCart,
-  Store,
   Sun,
   Tag,
   User,
@@ -47,17 +46,16 @@ export function Navbar({
         {/* Marca + Navegación */}
         <div className="flex items-center gap-4 min-w-0">
           <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shadow-emerald-600/30 shrink-0">
-              <Store className="w-5 h-5" />
+            <div className="h-9 rounded-lg overflow-hidden bg-white ring-1 ring-zinc-300/80 dark:ring-zinc-700/80 shadow-xs shrink-0">
+              <img
+                src="/LOGOO-TRIPLAY.jpg"
+                alt="Triplay de León"
+                className="h-full w-auto object-contain block"
+              />
             </div>
-            <div className="hidden sm:block leading-tight">
-              <div className="font-bold text-sm tracking-wide text-zinc-900 dark:text-zinc-100">
-                VENTAS
-              </div>
-              <div className="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                Punto de Venta
-              </div>
-            </div>
+            <span className="hidden sm:inline text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              Punto de Venta
+            </span>
           </div>
 
           <nav className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-950 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800">

@@ -80,7 +80,7 @@ export function TicketModal({ ticket, onClose }: TicketModalProps) {
             {/* Encabezado */}
             <div className="text-center border-b border-dashed border-zinc-400 pb-2.5 mb-2.5">
               <div className="font-bold text-sm tracking-wide uppercase">
-                VENTAS POS
+                TRIPLAY DE LEÓN
               </div>
               <div className="font-semibold text-[11px] mt-0.5">
                 Sucursal: {ticket.warehouse.name}

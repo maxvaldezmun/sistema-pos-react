@@ -21,34 +21,26 @@ export interface DemoAccount {
 
 export const DEMO_WAREHOUSES: Warehouse[] = [
   {
-    id: 'wh-centro',
-    name: 'Sucursal Centro',
-    city: 'Zona Centro',
-    address: 'Av. Principal #120',
+    id: 'wh-sanpancho',
+    name: 'San Pancho',
+    city: 'San Francisco del Rincón',
+    address: 'Blvd. Juventino Rosas #285',
     is_active: true,
     is_pos_enabled: true,
   },
   {
-    id: 'wh-norte',
-    name: 'Sucursal Norte',
-    city: 'Zona Norte',
-    address: 'Blvd. Norte #410',
+    id: 'wh-hilario',
+    name: 'Hilario',
+    city: 'León',
+    address: 'Blvd. Hilario Medina #410',
     is_active: true,
     is_pos_enabled: true,
   },
   {
-    id: 'wh-sur',
-    name: 'Sucursal Sur',
-    city: 'Zona Sur',
-    address: 'Calzada Sur #285',
-    is_active: true,
-    is_pos_enabled: true,
-  },
-  {
-    id: 'wh-poniente',
-    name: 'Sucursal Poniente',
-    city: 'Zona Poniente',
-    address: 'Av. Poniente #890',
+    id: 'wh-lagos',
+    name: 'Lagos',
+    city: 'Lagos de Moreno',
+    address: 'Blvd. Félix Ramírez Rentería #120',
     is_active: true,
     is_pos_enabled: true,
   },
@@ -56,7 +48,7 @@ export const DEMO_WAREHOUSES: Warehouse[] = [
 
 export const DEMO_ACCOUNTS: DemoAccount[] = [
   {
-    label: 'Admin Demo (Todas las sucursales)',
+    label: 'Admin Demo (3 sucursales)',
     password: 'demo123',
     profile: {
       id: 'usr-admin',
@@ -67,36 +59,36 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     },
   },
   {
-    label: 'Sucursal Centro',
+    label: 'San Pancho',
     password: 'demo123',
     profile: {
-      id: 'usr-centro',
-      email: 'centro@demo.pos',
-      full_name: 'Caja Sucursal Centro',
+      id: 'usr-sanpancho',
+      email: 'sanpancho@demo.pos',
+      full_name: 'Caja San Pancho',
       role: 'encargado',
-      assigned_warehouse_id: 'wh-centro',
+      assigned_warehouse_id: 'wh-sanpancho',
     },
   },
   {
-    label: 'Sucursal Norte',
+    label: 'Hilario',
     password: 'demo123',
     profile: {
-      id: 'usr-norte',
-      email: 'norte@demo.pos',
-      full_name: 'Caja Sucursal Norte',
+      id: 'usr-hilario',
+      email: 'hilario@demo.pos',
+      full_name: 'Caja Hilario',
       role: 'encargado',
-      assigned_warehouse_id: 'wh-norte',
+      assigned_warehouse_id: 'wh-hilario',
     },
   },
   {
-    label: 'Sucursal Sur',
+    label: 'Lagos',
     password: 'demo123',
     profile: {
-      id: 'usr-sur',
-      email: 'sur@demo.pos',
-      full_name: 'Caja Sucursal Sur',
+      id: 'usr-lagos',
+      email: 'lagos@demo.pos',
+      full_name: 'Caja Lagos',
       role: 'encargado',
-      assigned_warehouse_id: 'wh-sur',
+      assigned_warehouse_id: 'wh-lagos',
     },
   },
 ];
@@ -113,7 +105,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 120,
     min_stock_sheets: 50,
     precio_venta: 285,
-    stockByWarehouse: { 'wh-centro': 140, 'wh-norte': 95, 'wh-sur': 80, 'wh-poniente': 110 },
+    stockByWarehouse: { 'wh-sanpancho': 80, 'wh-hilario': 95, 'wh-lagos': 140 },
   },
   {
     id: 'prod-tri-12',
@@ -125,7 +117,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 60,
     min_stock_sheets: 30,
     precio_venta: 490,
-    stockByWarehouse: { 'wh-centro': 65, 'wh-norte': 52, 'wh-sur': 48, 'wh-poniente': 60 },
+    stockByWarehouse: { 'wh-sanpancho': 48, 'wh-hilario': 52, 'wh-lagos': 65 },
   },
   {
     id: 'prod-tri-18',
@@ -137,7 +129,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 45,
     min_stock_sheets: 25,
     precio_venta: 695,
-    stockByWarehouse: { 'wh-centro': 42, 'wh-norte': 38, 'wh-sur': 30, 'wh-poniente': 45 },
+    stockByWarehouse: { 'wh-sanpancho': 30, 'wh-hilario': 38, 'wh-lagos': 42 },
   },
   {
     id: 'prod-mel-15-blc',
@@ -149,7 +141,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 40,
     precio_venta: 580,
-    stockByWarehouse: { 'wh-centro': 120, 'wh-norte': 88, 'wh-sur': 75, 'wh-poniente': 90 },
+    stockByWarehouse: { 'wh-sanpancho': 75, 'wh-hilario': 88, 'wh-lagos': 120 },
   },
   {
     id: 'prod-mel-20-nor',
@@ -161,7 +153,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 40,
     min_stock_sheets: 30,
     precio_venta: 740,
-    stockByWarehouse: { 'wh-centro': 54, 'wh-norte': 40, 'wh-sur': 36, 'wh-poniente': 48 },
+    stockByWarehouse: { 'wh-sanpancho': 36, 'wh-hilario': 40, 'wh-lagos': 54 },
   },
   {
     id: 'prod-mmtz',
@@ -173,7 +165,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 25,
     precio_venta: 860,
-    stockByWarehouse: { 'wh-centro': 45, 'wh-norte': 32, 'wh-sur': 28, 'wh-poniente': 35 },
+    stockByWarehouse: { 'wh-sanpancho': 28, 'wh-hilario': 32, 'wh-lagos': 45 },
   },
   {
     id: 'prod-mdf-15',
@@ -185,7 +177,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 35,
     precio_venta: 445,
-    stockByWarehouse: { 'wh-centro': 80, 'wh-norte': 64, 'wh-sur': 50, 'wh-poniente': 72 },
+    stockByWarehouse: { 'wh-sanpancho': 50, 'wh-hilario': 64, 'wh-lagos': 80 },
   },
   {
     id: 'prod-e15',
@@ -197,7 +189,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 20,
     precio_venta: 790,
-    stockByWarehouse: { 'wh-centro': 34, 'wh-norte': 28, 'wh-sur': 24, 'wh-poniente': 30 },
+    stockByWarehouse: { 'wh-sanpancho': 24, 'wh-hilario': 28, 'wh-lagos': 34 },
   },
   {
     id: 'prod-e6',
@@ -209,7 +201,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 100,
     min_stock_sheets: 30,
     precio_venta: 365,
-    stockByWarehouse: { 'wh-centro': 70, 'wh-norte': 55, 'wh-sur': 42, 'wh-poniente': 60 },
+    stockByWarehouse: { 'wh-sanpancho': 42, 'wh-hilario': 55, 'wh-lagos': 70 },
   },
   {
     id: 'prod-e5',
@@ -221,7 +213,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 100,
     min_stock_sheets: 25,
     precio_venta: 325,
-    stockByWarehouse: { 'wh-centro': 58, 'wh-norte': 44, 'wh-sur': 35, 'wh-poniente': 50 },
+    stockByWarehouse: { 'wh-sanpancho': 35, 'wh-hilario': 44, 'wh-lagos': 58 },
   },
 
   // --- CUBIERTAS Y BARRAS ---
@@ -235,7 +227,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 10,
     min_stock_sheets: 5,
     precio_venta: 1450,
-    stockByWarehouse: { 'wh-centro': 18, 'wh-norte': 14, 'wh-sur': 12, 'wh-poniente': 15 },
+    stockByWarehouse: { 'wh-sanpancho': 12, 'wh-hilario': 14, 'wh-lagos': 18 },
   },
   {
     id: 'prod-cub',
@@ -247,7 +239,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 5,
     min_stock_sheets: 4,
     precio_venta: 2150,
-    stockByWarehouse: { 'wh-centro': 12, 'wh-norte': 10, 'wh-sur': 8, 'wh-poniente': 10 },
+    stockByWarehouse: { 'wh-sanpancho': 8, 'wh-hilario': 10, 'wh-lagos': 12 },
   },
   {
     id: 'prod-cubg',
@@ -259,7 +251,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 5,
     min_stock_sheets: 4,
     precio_venta: 1890,
-    stockByWarehouse: { 'wh-centro': 15, 'wh-norte': 11, 'wh-sur': 9, 'wh-poniente': 12 },
+    stockByWarehouse: { 'wh-sanpancho': 9, 'wh-hilario': 11, 'wh-lagos': 15 },
   },
 
   // --- FERRETERÍA ---
@@ -273,7 +265,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 20,
     precio_venta: 100,
-    stockByWarehouse: { 'wh-centro': 85, 'wh-norte': 70, 'wh-sur': 60, 'wh-poniente': 75 },
+    stockByWarehouse: { 'wh-sanpancho': 60, 'wh-hilario': 70, 'wh-lagos': 85 },
   },
   {
     id: 'prod-bis-01',
@@ -285,7 +277,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 25,
     precio_venta: 65,
-    stockByWarehouse: { 'wh-centro': 110, 'wh-norte': 90, 'wh-sur': 80, 'wh-poniente': 95 },
+    stockByWarehouse: { 'wh-sanpancho': 80, 'wh-hilario': 90, 'wh-lagos': 110 },
   },
   {
     id: 'prod-jal-79905',
@@ -297,7 +289,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 25,
     min_stock_sheets: 15,
     precio_venta: 45,
-    stockByWarehouse: { 'wh-centro': 90, 'wh-norte': 65, 'wh-sur': 55, 'wh-poniente': 70 },
+    stockByWarehouse: { 'wh-sanpancho': 55, 'wh-hilario': 65, 'wh-lagos': 90 },
   },
   {
     id: 'prod-jal-01',
@@ -309,7 +301,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 25,
     min_stock_sheets: 20,
     precio_venta: 58,
-    stockByWarehouse: { 'wh-centro': 75, 'wh-norte': 60, 'wh-sur': 50, 'wh-poniente': 65 },
+    stockByWarehouse: { 'wh-sanpancho': 50, 'wh-hilario': 60, 'wh-lagos': 75 },
   },
   {
     id: 'prod-lij-agu',
@@ -321,7 +313,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 20,
     precio_venta: 18,
-    stockByWarehouse: { 'wh-centro': 160, 'wh-norte': 120, 'wh-sur': 100, 'wh-poniente': 130 },
+    stockByWarehouse: { 'wh-sanpancho': 100, 'wh-hilario': 120, 'wh-lagos': 160 },
   },
   {
     id: 'prod-lij-lon',
@@ -333,7 +325,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 20,
     precio_venta: 24,
-    stockByWarehouse: { 'wh-centro': 130, 'wh-norte': 95, 'wh-sur': 85, 'wh-poniente': 110 },
+    stockByWarehouse: { 'wh-sanpancho': 85, 'wh-hilario': 95, 'wh-lagos': 130 },
   },
   {
     id: 'prod-lij-orb',
@@ -345,7 +337,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 50,
     min_stock_sheets: 20,
     precio_venta: 22,
-    stockByWarehouse: { 'wh-centro': 140, 'wh-norte': 110, 'wh-sur': 90, 'wh-poniente': 115 },
+    stockByWarehouse: { 'wh-sanpancho': 90, 'wh-hilario': 110, 'wh-lagos': 140 },
   },
   {
     id: 'prod-tsnocl',
@@ -357,7 +349,7 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 12,
     min_stock_sheets: 10,
     precio_venta: 165,
-    stockByWarehouse: { 'wh-centro': 36, 'wh-norte': 28, 'wh-sur': 24, 'wh-poniente': 30 },
+    stockByWarehouse: { 'wh-sanpancho': 24, 'wh-hilario': 28, 'wh-lagos': 36 },
   },
   {
     id: 'prod-tor-01',
@@ -369,6 +361,6 @@ export const MOCK_PRODUCTS: MockProduct[] = [
     sheets_per_bundle: 60,
     min_stock_sheets: 40,
     precio_venta: 95,
-    stockByWarehouse: { 'wh-centro': 150, 'wh-norte': 115, 'wh-sur': 95, 'wh-poniente': 125 },
+    stockByWarehouse: { 'wh-sanpancho': 95, 'wh-hilario': 115, 'wh-lagos': 150 },
   },
 ];

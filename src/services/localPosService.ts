@@ -14,10 +14,10 @@ import type {
   Warehouse,
 } from '../types/pos';
 
-const STATE_KEY = 'pos_ventas_local_db_v2';
-const SESSION_KEY = 'pos_ventas_local_session_v2';
-const ACTIVE_WAREHOUSE_KEY = 'pos-ventas-active-warehouse-v2';
-const DRAFT_PREFIX = 'pos-ventas-draft-';
+const STATE_KEY = 'pos_ventas_local_db_v3';
+const SESSION_KEY = 'pos_ventas_local_session_v3';
+const ACTIVE_WAREHOUSE_KEY = 'pos-ventas-active-warehouse-v3';
+const DRAFT_PREFIX = 'pos-ventas-draft-v3-';
 
 interface LocalPosDb {
   products: MockProduct[];
@@ -199,6 +199,16 @@ export function registrarVentaLocal(params: RegistrarVentaLocalParams): {
     throw new Error('El carrito de venta no puede estar vacío.');
   }
 
+  // Validar que exista un turno abierto para el corte de caja en esta sucursal
+  const openCorte = db.cortes.find(
+    (c) => c.warehouse_id === params.warehouse_id && c.status === 'abierto'
+  );
+  if (!openCorte) {
+    throw new Error(
+      `Debes abrir un turno en "Historial y Corte" para ${wh.name} antes de registrar ventas.`
+    );
+  }
+
   // 1. Validar stock disponible en la sucursal
   let subtotal = 0;
   const resolvedItems: { prod: MockProduct; cantidad: number; precio_unitario: number }[] = [];
@@ -245,11 +255,7 @@ export function registrarVentaLocal(params: RegistrarVentaLocalParams): {
     );
   }
 
-  // 3. Vincular al corte abierto si existe
-  const openCorte = db.cortes.find(
-    (c) => c.warehouse_id === params.warehouse_id && c.status === 'abierto'
-  );
-
+  // 3. Vincular al corte abierto (obligatorio)
   const ventaId = generateId('vta');
   const folio = db.nextFolio++;
   const createdAt = new Date().toISOString();
