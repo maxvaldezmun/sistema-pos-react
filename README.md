@@ -1,4 +1,4 @@
-# 🛒 Sistema POS Multi-Sucursal (`sistema-pos-react`)
+# Sistema POS Multi-Sucursal (`sistema-pos-react`)
 
 Aplicación web de **Punto de Venta (POS)** diseñada para la gestión ágil de ventas en mostrador, control de existencias por sucursal, administración de listas de precios y cortes de caja.
 
@@ -6,13 +6,13 @@ Desplegada en **Cloudflare Pages** como una **Single Page Application (SPA) 100%
 
 ---
 
-## 🌐 Demo en Vivo
+## Demo en Vivo
 
 - **Producción (Cloudflare Pages):** *(Agrega aquí tu enlace `*.pages.dev` o subdominio activo)*
 
 ---
 
-## ✨ Características Principales
+## Características Principales
 
 - **Caja y Carrito Persistente:** Búsqueda instantánea por nombre, SKU, medida o espesor; filtro de disponibilidad y conservación automática del carrito en curso ante cambios de pestaña o recargas del navegador.
 - **Múltiples Métodos de Pago:** Cobros en **Efectivo** (con cálculo automático de cambio), **Transferencia**, **Tarjeta** y **Pago Mixto**, además de descuentos y notas por venta.
@@ -24,7 +24,7 @@ Desplegada en **Cloudflare Pages** como una **Single Page Application (SPA) 100%
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 - **Frontend:** React + TypeScript
 - **Build Tool:** Vite
@@ -34,7 +34,7 @@ Desplegada en **Cloudflare Pages** como una **Single Page Application (SPA) 100%
 
 ---
 
-## 🚀 Ejecución Local
+## Ejecución Local
 
 ```bash
 git clone [https://github.com/maxvaldezmun/sistema-pos-react.git](https://github.com/maxvaldezmun/sistema-pos-react.git)
