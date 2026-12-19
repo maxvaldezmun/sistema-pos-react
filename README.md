@@ -1,4 +1,4 @@
-# Sistema POS Multi-Sucursal (`sistema-pos-react`)
+# Sistema POS Multi-Sucursal
 
 Aplicación web de **Punto de Venta (POS)** diseñada para la gestión ágil de ventas en mostrador, control de existencias por sucursal, administración de listas de precios y cortes de caja.
 
